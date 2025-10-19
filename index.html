@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Junkers Køreskole – Tilmelding</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #007bff44, #ffffff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+    }
+    h1 {
+      text-align: center;
+      color: #007bff;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+    #status {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚘 Junkers Køreskole</h1>
+    <p style="text-align:center;">Tilmeld dig vores køreskole og bliv klar til vejen!</p>
+    <form id="form">
+      <label for="name">Navn</label>
+      <input id="name" name="name" placeholder="Dit fulde navn" required>
+
+      <label for="age">Alder</label>
+      <input id="age" name="age" type="number" min="14" placeholder="fx 18" required>
+
+      <label for="license">Kørekort-type</label>
+      <select id="license" name="license">
+        <option value="B">B - Personbil</option>
+        <option value="A">A - Motorcykel</option>
+        <option value="BE">BE - Trailer</option>
+        <option value="T">T - Traktor</option>
+      </select>
+
+      <label for="message">Besked</label>
+      <textarea id="message" name="message" placeholder="Evt. besked eller kommentar..."></textarea>
+
+      <button type="submit">Send Tilmelding</button>
+      <p id="status"></p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      status.textContent = "Sender tilmelding...";
+
+      const webhookURL = "https://discord.com/api/webhooks/1417062555418886144/Z6G3aV8Px-xOTseldZ8f9-Goh9Vs3pGmyB2di8RwmS80CBc4W-OYmTUDI5mYFNRhBGE9";
+
+      const payload = {
+        embeds: [{
+          title: "📝 Ny tilmelding – Junkers Køreskole",
+          color: 3447003,
+          fields: [
+            { name: "Navn", value: form.name.value, inline: true },
+            { name: "Alder", value: form.age.value, inline: true },
+            { name: "Kørekort-type", value: form.license.value, inline: true },
+            { name: "Besked", value: form.message.value || "Ingen besked" }
+          ],
+          footer: { text: "Junkers Køreskole RP System" },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      try {
+        const response = await fetch(webhookURL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          status.textContent = "✅ Tilmelding sendt! Vi kontakter dig snart.";
+          form.reset();
+        } else {
+          status.textContent = "❌ Kunne ikke sende tilmelding (CORS-fejl eller netværk).";
+        }
+      } catch (error) {
+        console.error(error);
+        status.textContent = "⚠️ Noget gik galt – prøv igen senere.";
+      }
+    });
+  </script>
+</body>
+</html>
