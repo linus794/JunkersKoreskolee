@@ -3,112 +3,248 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Junkers Køreskole – Tilmelding</title>
+  <title>🚘 Junkers Køreskole RP</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(180deg, #007bff44, #ffffff);
       margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #0a0f1f, #000);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      color: #00aaff;
+      text-shadow: 0 0 15px #00aaff;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      background: #00aaff;
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 10px;
+      box-shadow: 0 0 15px #00aaff66;
+    }
+
+    .btn:hover {
+      background: #0088cc;
+      box-shadow: 0 0 25px #00aaffaa;
+    }
+
+    .prices {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #00aaff33;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 0 20px #00aaff11;
+    }
+
+    .prices h2 {
+      color: #00aaff;
+      text-align: center;
+    }
+
+    .prices ul {
+      list-style: none;
       padding: 0;
-      display: flex;
+      margin: 0;
+    }
+
+    .prices li {
+      padding: 10px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .popup-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
+      z-index: 100;
     }
-    .container {
-      background: white;
+
+    .popup {
+      background: #111827;
+      border: 1px solid #00aaff55;
       border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
       padding: 30px;
-      max-width: 500px;
       width: 90%;
+      max-width: 480px;
+      box-shadow: 0 0 25px #00aaff55;
+      animation: popIn 0.3s ease-out;
     }
-    h1 {
-      text-align: center;
-      color: #007bff;
+
+    @keyframes popIn {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
     }
+
     label {
       display: block;
       margin-top: 15px;
-      font-weight: bold;
+      font-weight: 500;
+      color: #fff;
     }
-    input, textarea, select {
+
+    input, select {
       width: 100%;
       padding: 10px;
       margin-top: 5px;
-      border: 1px solid #ccc;
       border-radius: 8px;
-      font-size: 15px;
-    }
-    button {
-      margin-top: 20px;
-      background: #007bff;
-      color: white;
       border: none;
-      padding: 12px;
-      width: 100%;
-      font-size: 16px;
-      border-radius: 8px;
+      font-size: 15px;
+      background: #1f2937;
+      color: #fff;
+    }
+
+    .close-btn {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #aaa;
       cursor: pointer;
     }
-    button:hover {
-      background: #005fcc;
-    }
+
     #status {
-      margin-top: 15px;
-      font-size: 14px;
       text-align: center;
-      color: #444;
+      margin-top: 15px;
+      color: #00ffcc;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🚘 Junkers Køreskole</h1>
-    <p style="text-align:center;">Tilmeld dig vores køreskole og bliv klar til vejen!</p>
-    <form id="form">
-      <label for="name">Navn</label>
-      <input id="name" name="name" placeholder="Dit fulde navn" required>
+  <header>
+    <h1>🚘 Junkers Køreskole RP</h1>
+    <p>Bliv klar til vejen i RP – nemt og hurtigt!</p>
+    <button class="btn" id="showPrices">💰 Se Priser</button>
+    <button class="btn" id="openForm">📝 Tilmeld dig</button>
+  </header>
 
-      <label for="age">Alder</label>
-      <input id="age" name="age" type="number" min="14" placeholder="fx 18" required>
+  <div class="prices" id="priceList" style="display:none;">
+    <h2>💰 Kørekort Priser</h2>
+    <ul>
+      <li><strong>B - Personbil:</strong> 5.000 DKK</li>
+      <li><strong>A - Motorcykel:</strong> 4.000 DKK</li>
+      <li><strong>BE - Trailer:</strong> 3.500 DKK</li>
+      <li><strong>T - Traktor:</strong> 2.500 DKK</li>
+    </ul>
+  </div>
 
-      <label for="license">Kørekort-type</label>
-      <select id="license" name="license">
-        <option value="B">B - Personbil</option>
-        <option value="A">A - Motorcykel</option>
-        <option value="BE">BE - Trailer</option>
-        <option value="T">T - Traktor</option>
-      </select>
+  <div class="popup-bg" id="popup">
+    <div class="popup">
+      <button class="close-btn" id="closeForm">&times;</button>
+      <h2 style="text-align:center;color:#00aaff;">📝 RP Tilmelding</h2>
 
-      <label for="message">Besked</label>
-      <textarea id="message" name="message" placeholder="Evt. besked eller kommentar..."></textarea>
+      <form id="form">
+        <label for="rpName">RP Navn</label>
+        <input id="rpName" name="rpName" placeholder="fx Anders Junker" required>
 
-      <button type="submit">Send Tilmelding</button>
-      <p id="status"></p>
-    </form>
+        <label for="rpAge">RP Alder</label>
+        <input id="rpAge" name="rpAge" type="number" min="10" placeholder="fx 22" required>
+
+        <label for="discord">Discord Navn</label>
+        <input id="discord" name="discord" placeholder="fx AndersJ#1234" required>
+
+        <label for="time">Ønsket Tidspunkt</label>
+        <input id="time" name="time" type="text" placeholder="fx Onsdag kl. 18:00" required>
+
+        <label for="license">Kørekort-type</label>
+        <select id="license" name="license" required>
+          <option value="B">B - Personbil (5.000 DKK)</option>
+          <option value="A">A - Motorcykel (4.000 DKK)</option>
+          <option value="BE">BE - Trailer (3.500 DKK)</option>
+          <option value="T">T - Traktor (2.500 DKK)</option>
+        </select>
+
+        <p id="priceDisplay" style="margin-top:10px;text-align:center;color:#00ffcc;"></p>
+
+        <button class="btn" type="submit" style="width:100%;">Send Tilmelding</button>
+        <p id="status"></p>
+      </form>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById('form');
-    const status = document.getElementById('status');
+    const showPrices = document.getElementById("showPrices");
+    const priceList = document.getElementById("priceList");
+    const openFormBtn = document.getElementById("openForm");
+    const popup = document.getElementById("popup");
+    const closeFormBtn = document.getElementById("closeForm");
+    const form = document.getElementById("form");
+    const status = document.getElementById("status");
+    const licenseSelect = document.getElementById("license");
+    const priceDisplay = document.getElementById("priceDisplay");
 
-    form.addEventListener('submit', async (e) => {
+    showPrices.addEventListener("click", () => {
+      priceList.style.display = priceList.style.display === "none" ? "block" : "none";
+    });
+
+    openFormBtn.addEventListener("click", () => {
+      popup.style.display = "flex";
+    });
+
+    closeFormBtn.addEventListener("click", () => {
+      popup.style.display = "none";
+      form.reset();
+      status.textContent = "";
+      priceDisplay.textContent = "";
+    });
+
+    const prices = {
+      "B": "5.000 DKK",
+      "A": "4.000 DKK",
+      "BE": "3.500 DKK",
+      "T": "2.500 DKK"
+    };
+
+    licenseSelect.addEventListener("change", () => {
+      const val = licenseSelect.value;
+      priceDisplay.textContent = `Pris: ${prices[val]}`;
+    });
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      status.textContent = "⏳ Sender tilmelding...";
 
-      status.textContent = "Sender tilmelding...";
-
-      const webhookURL = "https://discord.com/api/webhooks/1417062555418886144/Z6G3aV8Px-xOTseldZ8f9-Goh9Vs3pGmyB2di8RwmS80CBc4W-OYmTUDI5mYFNRhBGE9";
+      const webhookURL = "https://discord.com/api/webhooks/1417062555418886144/Z6G3aV8Px-xOTseldZ8f9-Goh9Vs3pGmyB2di8RwmS80CBc4W-OYmTUDI5mYFNRhBGE9"; // ← Sæt din webhook her!
 
       const payload = {
         embeds: [{
-          title: "📝 Ny tilmelding – Junkers Køreskole",
+          title: "🚘 Ny RP Tilmelding – Junkers Køreskole",
           color: 3447003,
           fields: [
-            { name: "Navn", value: form.name.value, inline: true },
-            { name: "Alder", value: form.age.value, inline: true },
+            { name: "RP Navn", value: form.rpName.value, inline: true },
+            { name: "RP Alder", value: form.rpAge.value, inline: true },
+            { name: "Discord", value: form.discord.value, inline: true },
+            { name: "Tidspunkt", value: form.time.value, inline: true },
             { name: "Kørekort-type", value: form.license.value, inline: true },
-            { name: "Besked", value: form.message.value || "Ingen besked" }
+            { name: "Pris", value: prices[form.license.value], inline: true }
           ],
           footer: { text: "Junkers Køreskole RP System" },
           timestamp: new Date().toISOString()
@@ -116,21 +252,25 @@
       };
 
       try {
-        const response = await fetch(webhookURL, {
+        const res = await fetch(webhookURL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
 
-        if (response.ok) {
-          status.textContent = "✅ Tilmelding sendt! Vi kontakter dig snart.";
-          form.reset();
+        if (res.ok) {
+          status.textContent = "✅ Tilmelding sendt! Vi kontakter dig i RP.";
+          setTimeout(() => {
+            popup.style.display = "none";
+            form.reset();
+            status.textContent = "";
+          }, 2000);
         } else {
-          status.textContent = "❌ Kunne ikke sende tilmelding (CORS-fejl eller netværk).";
+          status.textContent = "❌ Kunne ikke sende tilmelding (CORS-fejl).";
         }
-      } catch (error) {
-        console.error(error);
-        status.textContent = "⚠️ Noget gik galt – prøv igen senere.";
+      } catch (err) {
+        console.error(err);
+        status.textContent = "⚠️ Noget gik galt – prøv igen.";
       }
     });
   </script>
